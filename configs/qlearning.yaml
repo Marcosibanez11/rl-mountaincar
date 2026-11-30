@@ -1,0 +1,26 @@
+# Configuracion de Q-learning con discretizacion (paso 3, §4 punto 3 del enunciado).
+# Para cambiar el experimento se cambia este archivo, no el codigo (§7).
+
+entorno: MountainCar-v0
+
+# Entrenamiento
+episodios: 10000            # episodios de entrenamiento por semilla
+semillas: [0, 1, 2, 3, 4]   # una ejecucion completa por cada semilla
+
+# Hiperparametros
+n_casillas: 20              # N: rejilla de N x N casillas sobre (posicion, velocidad)
+alpha: 0.1                  # tasa de aprendizaje
+gamma: 0.99                 # factor de descuento
+epsilon_max: 1.0            # exploracion al principio (todo al azar)
+epsilon_min: 0.01           # exploracion minima
+epsilon_porcentaje: 0.5     # fraccion de los episodios en la que epsilon baja de max a min
+
+# Evaluacion rapida durante el entrenamiento (para ver como mejora)
+evaluar_cada: 250           # cada cuantos episodios de entrenamiento
+episodios_eval_rapida: 10   # cuantos episodios voraces en cada evaluacion rapida
+semilla_eval_rapida: 2000   # semillas 2000, 2001, ... (distintas de las de la evaluacion final)
+
+# Evaluacion final (§4 punto 5): politica voraz, mismas semillas que los baselines
+evaluacion:
+  episodios: 100
+  semilla_inicial: 1000
