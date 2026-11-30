@@ -1,0 +1,6 @@
+# Configuracion del experimento de baselines (paso 2, §4 punto 2 del enunciado).
+# Para cambiar el experimento se cambia este archivo, no el codigo (§7).
+
+entorno: MountainCar-v0
+episodios: 100          # episodios de evaluacion por agente
+semilla_inicial: 1000   # el episodio i usa la semilla 1000 + i (semillas de evaluacion)
